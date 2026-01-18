@@ -1,0 +1,11 @@
+C:\Users\Dell\SafeVault\SafeVaultShared\bin\Debug\net9.0\SafeVaultShared.deps.json
+C:\Users\Dell\SafeVault\SafeVaultShared\bin\Debug\net9.0\SafeVaultShared.dll
+C:\Users\Dell\SafeVault\SafeVaultShared\bin\Debug\net9.0\SafeVaultShared.pdb
+C:\Users\Dell\SafeVault\SafeVaultShared\obj\Debug\net9.0\SafeVaultShared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Dell\SafeVault\SafeVaultShared\obj\Debug\net9.0\SafeVaultShared.AssemblyInfoInputs.cache
+C:\Users\Dell\SafeVault\SafeVaultShared\obj\Debug\net9.0\SafeVaultShared.AssemblyInfo.cs
+C:\Users\Dell\SafeVault\SafeVaultShared\obj\Debug\net9.0\SafeVaultShared.csproj.CoreCompileInputs.cache
+C:\Users\Dell\SafeVault\SafeVaultShared\obj\Debug\net9.0\SafeVaultShared.dll
+C:\Users\Dell\SafeVault\SafeVaultShared\obj\Debug\net9.0\refint\SafeVaultShared.dll
+C:\Users\Dell\SafeVault\SafeVaultShared\obj\Debug\net9.0\SafeVaultShared.pdb
+C:\Users\Dell\SafeVault\SafeVaultShared\obj\Debug\net9.0\ref\SafeVaultShared.dll

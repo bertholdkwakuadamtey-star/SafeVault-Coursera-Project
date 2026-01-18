@@ -1,0 +1,123 @@
+@page "/userform"
+@using Microsoft.AspNetCore.Components.Forms
+@using System.ComponentModel.DataAnnotations
+ @using SafeVaultBlazor.Services
+ 
+
+@inject HttpClient Http
+@inject SafeVaultBlazor.Services.InputValidator Validator
+
+<h3>Add User</h3>
+
+<EditForm Model="@user" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div>
+        <label>Username:</label>
+        <InputText @bind-Value="user.Username" />
+        <ValidationMessage For="@(() => user.Username)" />
+    </div>
+
+    <div>
+        <label>Email:</label>
+        <InputText @bind-Value="user.Email" />
+        <ValidationMessage For="@(() => user.Email)" />
+    </div>
+
+    <div>
+        <label>Password:</label>
+        <InputText @bind-Value="user.Password" type="password" />
+        <ValidationMessage For="@(() => user.Password)" />
+    </div>
+
+    <div>
+        <label>Confirm Password:</label>
+        <InputText @bind-Value="user.ConfirmPassword" type="password" />
+        <ValidationMessage For="@(() => user.ConfirmPassword)" />
+    </div>
+
+    <div>
+        <label>Role:</label>
+        <InputSelect @bind-Value="user.Role">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+        </InputSelect>
+        <ValidationMessage For="@(() => user.Role)" />
+    </div>
+
+    <button type="submit">Submit</button>
+</EditForm>
+
+<p>@statusMessage</p>
+
+@code {
+    private User user = new();
+    private string statusMessage = string.Empty;
+
+    private async Task HandleValidSubmit()
+    {
+        // Sanitize inputs
+        user.Username = Validator.Sanitize(user.Username);
+        user.Email = Validator.Sanitize(user.Email);
+        user.Password = Validator.Sanitize(user.Password);
+        user.ConfirmPassword = Validator.Sanitize(user.ConfirmPassword);
+
+        // Validate email
+        if (!Validator.IsValidEmail(user.Email))
+        {
+            statusMessage = "Invalid email format.";
+            return;
+        }
+
+        // Validate password strength
+        if (!Validator.IsValidPassword(user.Password))
+        {
+            statusMessage = "Password must be at least 8 characters, with upper/lowercase and a digit.";
+            return;
+        }
+
+        // Confirm password match
+        if (user.Password != user.ConfirmPassword)
+        {
+            statusMessage = "Passwords do not match.";
+            return;
+        }
+
+        // Validate role
+        if (!Validator.IsValidRole(user.Role))
+        {
+            statusMessage = "Invalid role selected.";
+            return;
+        }
+
+        // Send to API
+        var response = await Http.PostAsJsonAsync("api/users", user);
+
+        statusMessage = response.IsSuccessStatusCode
+            ? "User securely added."
+            : "Error adding user.";
+    }
+
+    public class User
+    {
+        [Required(ErrorMessage = "Username is required")]
+        [StringLength(20, MinimumLength = 3, ErrorMessage = "Username must be between 3 and 20 characters")]
+        public string Username { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Email is required")]
+        [EmailAddress(ErrorMessage = "Invalid email format")]
+        public string Email { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Password is required")]
+        [StringLength(100, MinimumLength = 8, ErrorMessage = "Password must be at least 8 characters")]
+        public string Password { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Confirm Password is required")]
+        [Compare("Password", ErrorMessage = "Passwords do not match")]
+        public string ConfirmPassword { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Role is required")]
+        public string Role { get; set; } = "user";
+    }
+}

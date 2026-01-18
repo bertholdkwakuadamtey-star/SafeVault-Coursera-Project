@@ -1,0 +1,11 @@
+###
+GET http://localhost:5209/weatherforecast
+Content-Type: application/json
+
+### 
+GET http://localhost:5209/api/usersmore
+### 
+GET http://localhost:5209/api/usersless
+
+### 
+GET http://localhost:5209/api/users
